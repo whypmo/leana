@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>leana · about</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Share+Tech+Mono&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#050304; --char:#151416; --char2:#1f1d20; --ash:#cfc8c4; --dim:#8a8286;
+  --blood:#8f0e1e; --glow:#d1152d; --line:rgba(150,20,35,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--black);color:var(--ash);font-family:'IM Fell English',Georgia,serif;overflow:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1px solid var(--glow);outline-offset:3px}
+
+/* ---------- background ---------- */
+#bg,#bg video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+#bg{background:radial-gradient(ellipse at 50% 30%,#2a0a0f 0%,#0a0506 55%,#000 100%) center/cover no-repeat;filter:grayscale(.85) contrast(1.1) brightness(.55)}
+#vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,0) 20%,rgba(0,0,0,.75) 70%,#000 100%),
+             repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+#fx{position:fixed;inset:0;z-index:2;pointer-events:none}
+
+/* ---------- enter screen ---------- */
+#enter{position:fixed;inset:0;z-index:50;background:#000;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:opacity 1.2s ease,visibility 1.2s;}
+#enter.gone{opacity:0;visibility:hidden}
+#enter span{font-family:'UnifrakturMaguntia',serif;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--ash);
+  letter-spacing:.06em;text-shadow:0 0 14px var(--glow);animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.35;text-shadow:0 0 2px var(--blood)}}
+
+/* ---------- audio button ---------- */
+#audio{position:fixed;top:18px;left:18px;z-index:20;width:42px;height:42px;border-radius:50%;
+  background:rgba(10,8,9,.6);border:1px solid var(--line);color:var(--ash);cursor:pointer;
+  display:grid;place-items:center;backdrop-filter:blur(6px);transition:.25s}
+#audio:hover{border-color:var(--glow);box-shadow:0 0 14px rgba(209,21,45,.5)}
+#audio svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#audio .off{display:none}
+#audio.muted .on{display:none}#audio.muted .off{display:block}
+
+/* ---------- cursor / nav / page fade ---------- */
+html.spider,html.spider *{cursor:none!important}
+#cursor{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;image-rendering:pixelated;
+  filter:drop-shadow(0 0 5px rgba(209,21,45,.8));transition:opacity .2s}
+body{transition:opacity .35s ease}
+body.leaving{opacity:0}
+body.quick #card,body.quick .stack{transition:opacity .6s ease,transform .6s ease}
+.navbtn{display:inline-block;margin-top:24px;padding:8px 28px;font-family:'UnifrakturMaguntia',serif;font-size:1.3rem;
+  color:var(--ash);background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:3px;
+  text-shadow:0 0 8px var(--blood);transition:.25s}
+.navbtn:hover{color:#fff;border-color:var(--glow);box-shadow:0 0 18px rgba(209,21,45,.55);text-shadow:0 0 10px var(--glow)}
+/* ---------- about layout ---------- */
+main{position:relative;z-index:10;height:100%;overflow-y:auto;padding:78px 20px 70px}
+.stack{width:min(680px,100%);margin:0 auto;display:flex;flex-direction:column;gap:18px;
+  opacity:0;transform:translateY(14px);transition:opacity 1.6s ease .5s,transform 1.6s ease .5s}
+body.entered .stack{opacity:1;transform:none}
+.navbtn.home{position:fixed;top:18px;right:18px;z-index:20;margin:0;padding:6px 20px;font-size:1.15rem;background:rgba(10,8,9,.6);backdrop-filter:blur(6px)}
+.hd{display:flex;align-items:center;gap:16px;padding:0 4px}
+.hd img{width:76px;height:76px;border-radius:50%;object-fit:cover;filter:grayscale(.7) contrast(1.15);
+  border:1px solid var(--glow);box-shadow:0 0 14px rgba(209,21,45,.55);background:var(--char2)}
+.hd h1{font-size:clamp(2.2rem,6vw,2.8rem)}
+.g{padding:24px 26px;background:rgba(12,9,10,.55);backdrop-filter:blur(14px) saturate(.8);-webkit-backdrop-filter:blur(14px) saturate(.8);
+  border:1px solid var(--line);border-radius:6px;box-shadow:0 0 40px rgba(143,14,30,.25),inset 0 0 40px rgba(0,0,0,.6)}
+.g h2{font-family:'UnifrakturMaguntia',serif;font-weight:400;font-size:1.9rem;line-height:1.1;margin-bottom:14px;
+  color:#f3e9e6;text-shadow:0 0 6px var(--glow),0 0 18px var(--blood)}
+.g p{font-size:1.05rem;line-height:1.7;color:#c9c0bc}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span{padding:4px 13px;border:1px solid var(--line);border-radius:99px;background:rgba(0,0,0,.45);
+  font-family:'Share Tech Mono',monospace;font-size:.76rem;color:var(--ash)}
+.notes{list-style:none;margin-top:16px;display:grid;gap:8px}
+.notes li{position:relative;padding-left:22px;font-style:italic;color:#b9b0ac;line-height:1.55}
+.notes li::before{content:"\2020";position:absolute;left:0;color:var(--glow);text-shadow:0 0 6px var(--glow)}
+.media{display:flex;gap:18px;align-items:flex-start}
+.art{flex:none;width:112px;height:112px;border:1px solid var(--line);border-radius:3px;background:#120c0e center/cover no-repeat;
+  box-shadow:0 0 14px rgba(143,14,30,.3);filter:grayscale(.5) contrast(1.1)}
+.art.poster{width:96px;height:136px}
+.art.empty::after{content:"\2020";display:grid;place-items:center;height:100%;font-size:2rem;color:var(--blood)}
+.mt{min-width:0}
+.mt strong{display:block;font-size:1.3rem;color:#efe6e3;font-weight:400}
+.mt small{display:block;margin:2px 0 10px;font-family:'Share Tech Mono',monospace;font-size:.78rem;color:var(--dim)}
+.mt p{font-size:1rem}
+.mt p+p{margin-top:8px}
+.mt p em{font-family:'Share Tech Mono',monospace;font-style:normal;font-size:.78rem;color:var(--dim);display:block}
+.btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.mini{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:.78rem;color:var(--ash);background:rgba(0,0,0,.45);
+  border:1px solid var(--line);border-radius:3px;padding:6px 14px;cursor:pointer;transition:.25s}
+.mini:hover{color:#fff;border-color:var(--glow);box-shadow:0 0 14px rgba(209,21,45,.5)}
+@media(max-width:480px){.media{flex-direction:column}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+
+<div id="bg"></div>
+<div id="vignette"></div>
+<canvas id="fx"></canvas>
+
+<div id="enter" tabindex="0" role="button" aria-label="Enter"><span>do u wanna die</span></div>
+
+<button id="audio" aria-label="Mute or unmute music" class="muted">
+  <svg class="on" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  <svg class="off" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
+</button>
+
+<a class="navbtn home" href="index.html" data-nav aria-label="Back to home">home</a>
+
+<main>
+  <div class="stack">
+    <header class="hd">
+      <img id="pfp" alt="Profile picture">
+      <h1 id="name"></h1>
+    </header>
+
+    <section class="g">
+      <h2>about me</h2>
+      <p id="a-bio"></p>
+      <div class="tags" id="a-vibe"></div>
+      <ul class="notes" id="a-notes"></ul>
+    </section>
+
+    <section class="g">
+      <h2>favorite song</h2>
+      <div class="media">
+        <div class="art" id="s-art"></div>
+        <div class="mt">
+          <strong id="s-title"></strong>
+          <small id="s-artist"></small>
+          <p id="s-note"></p>
+          <div class="btns">
+            <button class="mini" id="s-play" type="button"></button>
+            <a class="mini" id="s-link" target="_blank" rel="noopener">listen</a>
+          </div>
+          <audio id="song" preload="none"></audio>
+        </div>
+      </div>
+    </section>
+
+    <section class="g">
+      <h2>favorite show</h2>
+      <div class="media">
+        <div class="art poster" id="w-art"></div>
+        <div class="mt">
+          <strong id="w-title"></strong>
+          <p><em>character / vibe</em><span id="w-char"></span></p>
+          <p><em>why it's a favorite</em><span id="w-why"></span></p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<audio id="music" loop preload="auto"></audio>
+
+<script>
+/* =====================================================================
+   ✦ CUSTOMIZE EVERYTHING HERE ✦  (only edit this block — keep the shared
+   values the same as in index.html)
+   ===================================================================== */
+const CONFIG = {
+  /* ---- shared (keep identical to index.html) ---- */
+  username:     "leana",
+  profilePic:   "pfp.jpg",      // your Mei Misaki profile picture
+  spiderCursor: "spider.png",   // your pixel spider cursor image
+  spiderSize:   32,             // cursor size in px
+  background:   "bg.mp4",        // .mp4/.webm video or image URL. Empty = crimson-black gradient
+  audio:        "music.mp3",          // background music URL (.mp3/.ogg). Empty = no music
+  audioVolume:  0.4,            // 0 – 1
+
+  /* ---- about me ---- */
+  about: {
+    bio:   "A few lines about who you are. Quiet by default, loud only in the places that matter, awake while everyone else isn't.",
+    vibe:  ["nocturnal", "quiet", "rainy windows", "eyepatch energy"],
+    notes: ["I'll say anything to get i want", "Admitting i am wrong is difficult for me", "Currently: replaying the same song."]
+  },
+
+  /* ---- favorite song ---- */
+  song: {
+    title: "song title",
+    artist: "artist name",
+    cover: "",     // cover image URL (optional)
+    note:  "Why this song lives in your head.",
+    audio: "",     // short preview .mp3 URL (optional, shows a play button; background music pauses while it plays)
+    link:  ""      // Spotify / YouTube link (optional, shows a listen button)
+  },
+
+  /* ---- favorite show ---- */
+  show: {
+    title:     "Another",
+    poster:    "",   // poster image URL (optional)
+    character: "Mei Misaki: quiet, cold stare, the girl the whole class pretends not to see.",
+    why:       "Atmosphere first: rain, empty classrooms, dread you can't name. It stayed with me longer than the plot did."
+  }
+};
+/* ===================================================================== */
+
+const $ = id => document.getElementById(id);
+const el = (tag, txt) => { const e = document.createElement(tag); e.textContent = txt; return e; };
+function setArt(box, url){
+  if(!url){ box.classList.add("empty"); return; }
+  const i = new Image();
+  i.onload = () => { box.style.backgroundImage = `url("${url}")`; };
+  i.onerror = () => box.classList.add("empty");
+  i.src = url;
+}
+/* ---- background ---- */
+(function(){
+  const bg = $("bg"), u = CONFIG.background;
+  if(!u) return;
+  if(/\.(mp4|webm|mov)(\?|$)/i.test(u)){
+    const v = document.createElement("video");
+    Object.assign(v,{src:u,loop:true,muted:true,playsInline:true,autoplay:true});
+    bg.appendChild(v);
+  } else bg.style.backgroundImage = `url("${u}")`;
+})();
+
+
+/* ---- render ---- */
+document.title = CONFIG.username + " · about";
+$("name").textContent = CONFIG.username;
+const PLACEHOLDER = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#1a1517"/><circle cx="5" cy="4" r="1.8" fill="#3a2a2d"/><path d="M1.5 10c.4-2.6 2-3.6 3.5-3.6S8.1 7.4 8.5 10z" fill="#3a2a2d"/></svg>');
+const pfp = $("pfp");
+pfp.onerror = () => { pfp.onerror = null; pfp.src = PLACEHOLDER; };   // fallback if pfp.jpg isn't there yet
+pfp.src = CONFIG.profilePic || PLACEHOLDER;
+$("a-bio").textContent = CONFIG.about.bio;
+CONFIG.about.vibe.forEach(v => $("a-vibe").appendChild(el("span", v)));
+CONFIG.about.notes.forEach(n => $("a-notes").appendChild(el("li", n)));
+
+const S = CONFIG.song, W = CONFIG.show;
+$("s-title").textContent = S.title; $("s-artist").textContent = S.artist; $("s-note").textContent = S.note;
+setArt($("s-art"), S.cover);
+if(S.link){ $("s-link").href = S.link; } else $("s-link").style.display = "none";
+const song = $("song"), sbtn = $("s-play");
+if(S.audio){
+  song.src = S.audio;
+  let bgPaused = false;
+  sbtn.onclick = () => {
+    if(song.paused){ if(!music.paused){ bgPaused = true; music.pause(); } song.play().catch(()=>{}); }
+    else song.pause();
+  };
+  const idle = () => {
+    sbtn.textContent = "play preview";
+    if(bgPaused){ bgPaused = false; if(!userPaused) music.play().catch(()=>{}); }
+  };
+  song.addEventListener("play", () => sbtn.textContent = "pause preview");
+  song.addEventListener("pause", idle); song.addEventListener("ended", idle);
+  sbtn.textContent = "play preview";
+} else sbtn.style.display = "none";
+
+$("w-title").textContent = W.title;
+$("w-char").textContent = W.character; $("w-why").textContent = W.why;
+setArt($("w-art"), W.poster);
+
+/* ---- shared (identical on both pages): audio memory, enter screen, spider cursor, page fade ---- */
+const SS = {
+  get: k => { try { return sessionStorage.getItem(k); } catch(e){ return null; } },
+  set: (k, v) => { try { sessionStorage.setItem(k, v); } catch(e){} }
+};
+const music = $("music"), abtn = $("audio");
+if(CONFIG.audio) music.src = CONFIG.audio;
+music.volume = CONFIG.audioVolume;
+let userPaused = SS.get("leana_paused") === "1";
+const syncBtn = () => abtn.classList.toggle("muted", music.paused);
+function saveAudio(){
+  SS.set("leana_t", music.currentTime || 0); SS.set("leana_ts", Date.now());
+  SS.set("leana_paused", userPaused ? "1" : "0");
+}
+function resumeAudio(){            // continue the song where the other page left off
+  if(!CONFIG.audio) return;
+  const t0 = parseFloat(SS.get("leana_t")) || 0, ts = +SS.get("leana_ts") || Date.now();
+  const go = () => {
+    let p = t0 + (userPaused ? 0 : (Date.now() - ts) / 1000);
+    if(music.duration) p %= music.duration;
+    try { music.currentTime = p; } catch(e){}
+    if(userPaused) return syncBtn();
+    music.play().then(syncBtn).catch(() => {       // browser blocked autoplay: start on first touch
+      const f = () => { if(!userPaused && music.paused) music.play().then(syncBtn).catch(()=>{}); };
+      ["pointerdown","keydown","touchstart"].forEach(ev => addEventListener(ev, f, {once:true}));
+    });
+  };
+  music.readyState >= 1 ? go() : music.addEventListener("loadedmetadata", go, {once:true});
+}
+function enterSite(instant){
+  if(instant){ $("enter").style.display = "none"; document.body.classList.add("quick"); }
+  else $("enter").classList.add("gone");
+  document.body.classList.add("entered");
+  const v = document.querySelector("#bg video"); if(v) v.play().catch(()=>{});
+  if(!CONFIG.audio) return;
+  if(instant) resumeAudio();
+  else { userPaused = false; music.play().then(syncBtn).catch(syncBtn); saveAudio(); }
+}
+$("enter").addEventListener("click", () => enterSite(false));
+$("enter").addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " ") enterSite(false); });
+abtn.addEventListener("click", () => {
+  if(!CONFIG.audio) return;
+  if(music.paused){ userPaused = false; music.play().catch(()=>{}); } else { userPaused = true; music.pause(); }
+  saveAudio(); syncBtn();
+});
+music.addEventListener("play", syncBtn); music.addEventListener("pause", syncBtn);
+addEventListener("pagehide", saveAudio);
+addEventListener("pageshow", e => {
+  if(e.persisted){ document.body.classList.remove("leaving"); if(!userPaused && music.paused) resumeAudio(); }
+});
+setInterval(() => { if(!music.paused) saveAudio(); }, 1000);
+
+/* page links: fade out, remember we're already "inside", keep the music position */
+document.querySelectorAll("a[data-nav]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault(); SS.set("leana_nav", "1"); saveAudio();
+  document.body.classList.add("leaving");
+  setTimeout(() => { location.href = a.href; }, 350);
+}));
+if(SS.get("leana_nav") === "1"){ SS.set("leana_nav", "0"); enterSite(true); }
+
+/* spider cursor: your image if it loads, otherwise a built-in spider. Mouse users only. */
+(function(){
+  const size = CONFIG.spiderSize || 32;
+  const FALLBACK = "data:image/svg+xml," + encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M12 14 4 8M12 16 3 16M12 18 4 25M13 20 8 29M20 14 28 8M20 16 29 16M20 18 28 25M19 20 24 29' stroke='#d1152d' stroke-width='1.6' fill='none' stroke-linecap='round'/><ellipse cx='16' cy='17' rx='5' ry='6.5' fill='#1a1517' stroke='#d1152d'/><circle cx='16' cy='10.5' r='3' fill='#cfc8c4'/></svg>`);
+  const el = document.createElement("img");
+  el.id = "cursor"; el.alt = ""; el.width = el.height = size;
+  let ready = false, fell = !CONFIG.spiderCursor;
+  let mouse = SS.get("leana_mouse") === "1";
+  let x = parseFloat(SS.get("leana_x")), y = parseFloat(SS.get("leana_y"));
+  const place = () => { if(x === x && y === y) el.style.transform = `translate(${x - size/2}px,${y - size/2}px)`; };
+  const show = () => {       // hide the native cursor only once ours is loaded AND a mouse is in use
+    if(ready && mouse && x === x){ document.documentElement.classList.add("spider"); el.style.opacity = 1; }
+  };
+  el.onload = () => { ready = true; place(); show(); };
+  el.onerror = () => { if(!fell){ fell = true; el.src = FALLBACK; } };
+  el.src = CONFIG.spiderCursor || FALLBACK;
+  document.body.appendChild(el);
+  addEventListener("pointermove", e => {
+    if(e.pointerType === "touch") return;
+    mouse = true; x = e.clientX; y = e.clientY; place(); show();
+  }, {passive:true});
+  document.documentElement.addEventListener("mouseleave", () => { el.style.opacity = 0; });
+  document.documentElement.addEventListener("mouseenter", () => { if(ready && mouse) el.style.opacity = 1; });
+  addEventListener("pagehide", () => {   // carry the cursor position to the next page so it never vanishes
+    SS.set("leana_mouse", mouse ? "1" : "0"); SS.set("leana_x", x); SS.set("leana_y", y);
+  });
+})();
+
+/* ---- floating crimson / ash particles ---- */
+(function(){
+  const cv = $("fx"), cx = cv.getContext("2d");
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let W, H, P = [];
+  const size = ()=>{ W = cv.width = innerWidth; H = cv.height = innerHeight; };
+  addEventListener("resize", size); size();
+  const make = (init)=>({
+    x: Math.random()*W, y: init ? Math.random()*H : H + 10,
+    r: Math.random()*1.8 + .4, vy: -(Math.random()*.35 + .08), dx: Math.random()*.4 - .2,
+    ph: Math.random()*6.28, c: Math.random() < .55 ? "209,21,45" : "190,180,175"
+  });
+  for(let i=0;i<70;i++) P.push(make(true));
+  (function frame(){
+    cx.clearRect(0,0,W,H);
+    P.forEach((p,i)=>{
+      p.y += p.vy; p.ph += .01; p.x += p.dx + Math.sin(p.ph)*.25;
+      if(p.y < -10) P[i] = make(false);
+      const a = .15 + .45*Math.abs(Math.sin(p.ph));
+      cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283);
+      cx.fillStyle = `rgba(${p.c},${a})`; cx.shadowColor = `rgba(${p.c},.8)`; cx.shadowBlur = 8; cx.fill();
+    });
+    requestAnimationFrame(frame);
+  })();
+})();
+</script>
+</body>
+</html>
